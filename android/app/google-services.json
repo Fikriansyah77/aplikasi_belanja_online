@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "743854758750",
+    "project_id": "aplikasi-belanja-7e3a5",
+    "storage_bucket": "aplikasi-belanja-7e3a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:743854758750:android:6b06fe30979198a7e2cdcf",
+        "android_client_info": {
+          "package_name": "com.example.aplikasi_belanja"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCP5YAKtg2U_cAFRpySNQbCMcmjQ2tPiMI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
