@@ -134,13 +134,51 @@ class _ProductListScreenState extends State<ProductListScreen> {
                                   top: Radius.circular(12),
                                 ),
                               ),
-                              child: Center(
-                                child: Icon(
-                                  Icons.shopping_bag,
-                                  size: 60,
-                                  color: Colors.grey[400],
-                                ),
-                              ),
+                              child: product.imageUrl.isNotEmpty
+                                  ? ClipRRect(
+                                      borderRadius: const BorderRadius.vertical(
+                                        top: Radius.circular(12),
+                                      ),
+                                      child: Image.network(
+                                        product.imageUrl,
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                          return Center(
+                                            child: Icon(
+                                              Icons.shopping_bag,
+                                              size: 60,
+                                              color: Colors.grey[400],
+                                            ),
+                                          );
+                                        },
+                                        loadingBuilder:
+                                            (context, child, loadingProgress) {
+                                          if (loadingProgress == null)
+                                            return child;
+                                          return Center(
+                                            child: CircularProgressIndicator(
+                                              value: loadingProgress
+                                                          .expectedTotalBytes !=
+                                                      null
+                                                  ? loadingProgress
+                                                          .cumulativeBytesLoaded /
+                                                      loadingProgress
+                                                          .expectedTotalBytes!
+                                                  : null,
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    )
+                                  : Center(
+                                      child: Icon(
+                                        Icons.shopping_bag,
+                                        size: 60,
+                                        color: Colors.grey[400],
+                                      ),
+                                    ),
                             ),
                           ),
 
